@@ -19,6 +19,10 @@ namespace EcpSigner.Infrastructure.WebClients
             {
                 return await _wc.PostJson<T>(url, parameters, referer);
             }
+            catch (DeserializeException)
+            {
+                throw;
+            }
             catch (Exception ex)
             {
                 throw new ContinueExceptionWithError(ex.Message);
